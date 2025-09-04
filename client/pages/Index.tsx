@@ -2,7 +2,6 @@ import { useState, useMemo, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Search, BookOpen, Clock, User, Filter } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -45,7 +44,16 @@ export default function Index() {
   }, []);
 
   const filteredBooks = useMemo(() => {
-    return audiobooks;
+    return audiobooks.filter((book) => {
+      const matchesSearch =
+        searchQuery === "" ||
+        book.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        book.authorName.toLowerCase().includes(searchQuery.toLowerCase());
+
+      const matchesGenre = selectedGenre === "Все жанры" || book.genre === selectedGenre;
+
+      return matchesSearch && matchesGenre;
+    });
   }, [audiobooks, searchQuery, selectedGenre]);
   if (loading) return <div className="text-center py-12">Загрузка...</div>;
   if (error)
