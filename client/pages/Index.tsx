@@ -123,6 +123,7 @@ export default function Index() {
                 <div className="aspect-[3/4] mb-4 overflow-hidden rounded-lg bg-muted">
                   <div className="w-full h-full bg-gradient-to-br from-parchment-200 to-parchment-400 flex items-center justify-center">
                     <BookOpen className="h-12 w-12 text-parchment-600" />
+                    <img src={book.coverImageUrl} alt={"mew"}/>
                   </div>
                 </div>
 
@@ -168,6 +169,7 @@ export default function Index() {
                   {/* Small Book Cover */}
                   <div className="w-16 h-20 flex-shrink-0 overflow-hidden rounded bg-gradient-to-br from-parchment-200 to-parchment-400 flex items-center justify-center">
                     <BookOpen className="h-6 w-6 text-parchment-600" />
+                    <img src={book.coverImageUrl} alt={"mew"}/>
                   </div>
 
                   {/* Book Info */}
